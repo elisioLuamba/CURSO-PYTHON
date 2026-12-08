@@ -1,0 +1,437 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python em uma semana | NGC Angola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6FA;--surface:#fff;--ink:#101426;--muted:#565C76;--line:#DFE3EE;--blue:#2B5FD9;--on-blue:#fff;--sun:#FFC21A;--sunbg:#FFF6D6;--tint:#EDF1FD;--code:#0F1424;--code-ink:#E8EAF4;--good:#0F7A4B;--bad:#B3342B;--dot:#D3D9EA;--mint:#1FA37A;--coral:#E5533D;--violet:#6D4AE8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1220;--surface:#151A2E;--ink:#E8EAF4;--muted:#A3A9C4;--line:#272D48;--blue:#8CAAFF;--on-blue:#0E1220;--sunbg:#2B2711;--tint:#1C2340;--code:#080B16;--good:#4ADE9A;--bad:#FF8A80;--dot:#1F2540;--mint:#4ADE9A;--coral:#FF8A7A;--violet:#A692FF;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1220;--surface:#151A2E;--ink:#E8EAF4;--muted:#A3A9C4;--line:#272D48;--blue:#8CAAFF;--on-blue:#0E1220;--sunbg:#2B2711;--tint:#1C2340;--code:#080B16;--good:#4ADE9A;--bad:#FF8A80;--dot:#1F2540;--mint:#4ADE9A;--coral:#FF8A7A;--violet:#A692FF;color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;min-height:100%;background-color:var(--bg);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:24px 24px;color:var(--ink);font:400 17px/1.65 Manrope,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+.app{display:grid;grid-template-columns:270px 1fr}
+.side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:32px 20px;border-right:1px solid var(--line);background:var(--surface);min-height:100vh}
+.brand{font:700 15px "Space Grotesk",sans-serif;margin:0 12px 4px}
+.sub{margin:0 12px 14px;color:var(--muted);font-size:14px;line-height:1.4}
+.side a{display:flex;gap:10px;align-items:baseline;padding:10px 12px;margin-bottom:2px;border-radius:8px;border-left:3px solid transparent;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;line-height:1.35}
+.side a[aria-current="page"]{color:var(--ink);background:var(--tint);border-left-color:var(--sun)}
+#nav{counter-reset:n}
+#nav a:not(:first-child){counter-increment:n}
+#nav a:not(:first-child)::before{content:counter(n);flex:none;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--tint);color:var(--blue);font:500 12px/1 "JetBrains Mono",monospace}
+.prog{height:8px;margin:0 12px 8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width .3s}
+.progtxt{margin:0 12px 22px;color:var(--muted);font-size:13px}
+.daytag{display:inline-block;margin:0 0 16px;padding:5px 14px;border-radius:99px;background:var(--sun);color:#101426;font:700 13px "Space Grotesk",sans-serif;transform:rotate(-2deg);box-shadow:0 2px 0 rgba(16,20,38,.18)}
+a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{padding:64px clamp(20px,5vw,72px) 80px;max-width:880px;width:100%}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.1;letter-spacing:-.02em}
+h1{font-size:clamp(40px,7vw,68px);margin:0 0 20px}
+h2{font-size:clamp(30px,4.5vw,44px);margin:0 0 18px;text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+h3{font-size:21px;margin:38px 0 10px}
+p{max-width:62ch;margin:0 0 16px}
+.lead{font-size:19px;color:var(--muted)}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rows a{display:flex;gap:14px;width:100%;color:inherit;text-decoration:none}
+.ic{flex:none;display:grid;place-items:center;width:36px;font:700 22px/1.3 Manrope,system-ui,sans-serif}
+.ok .ic{color:var(--good)}.no .ic{color:var(--bad)}
+#capa .rows{display:grid;gap:10px;border-top:0;counter-reset:dia}
+#capa .rows li{counter-increment:dia}
+#capa .ic{font-size:0;width:46px;height:46px;border-radius:10px;background:var(--tint)}
+#capa .ic::before{content:counter(dia);font:500 22px/1 "JetBrains Mono",monospace;color:var(--blue)}
+#capa .rows li{padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:border-color .15s,transform .15s}
+#capa .rows li:hover{border-color:var(--blue);transform:translateY(-1px)}
+#capa .rows a{align-items:center;padding:14px 16px;border-radius:14px}
+#capa .rows a::after{content:"›";margin-left:auto;font-size:26px;line-height:1;color:var(--muted)}
+.rows b{display:block}
+.rows span{color:var(--muted)}
+pre{margin:14px 0;padding:18px 20px;background:var(--code);color:var(--code-ink);border-radius:12px;overflow-x:auto;font:500 15px/1.7 "JetBrains Mono",monospace}
+pre.out{background:transparent;color:var(--muted);border:1px dashed var(--line);margin-top:-6px}
+code{font-family:"JetBrains Mono",monospace;font-size:.92em;background:var(--tint);padding:2px 6px;border-radius:5px}
+.real,.task{position:relative;margin:30px 0 0;padding:22px 24px}
+.real p,.task p{margin:0}
+.real{border-radius:14px;background:var(--code);color:var(--code-ink);border:1px solid var(--line)}
+.real strong{display:inline-block;margin-bottom:10px;padding:3px 12px;border-radius:99px;background:var(--sun);color:#101426;font:700 13px "Space Grotesk",sans-serif}
+.task{border-radius:6px 6px 18px 6px;background:#FFE98A;color:#101426;box-shadow:0 10px 22px rgba(16,20,38,.16);transform:rotate(-.6deg)}
+.task::after{content:"";position:absolute;top:-11px;left:50%;width:76px;height:22px;background:rgba(255,255,255,.6);transform:translateX(-50%) rotate(2deg)}
+.task strong{display:block;margin-bottom:8px;font:700 18px "Space Grotesk",sans-serif}
+.task strong::before{content:"✏️ "}
+.task p::before{content:"";display:inline-block;width:16px;height:16px;margin-right:10px;border:2px solid #101426;border-radius:4px;background:#fff;vertical-align:-2px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0 0}
+.type{padding:18px 20px;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:14px;background:var(--surface)}
+.type:nth-child(2){border-top-color:var(--mint)}.type:nth-child(3){border-top-color:var(--violet)}.type:nth-child(4){border-top-color:var(--coral)}
+.type .val{display:block;margin-bottom:10px;padding:0;background:none;font:500 28px/1.2 "JetBrains Mono",monospace;color:var(--ink)}
+.type b{display:block}.type span{color:var(--muted);font-size:15px}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:14px 0 0}
+.libcard{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.libcard .libhead{padding:16px 20px}
+.libcard .libhead b{display:block;margin-bottom:4px;font:500 18px "JetBrains Mono",monospace;color:var(--blue)}
+.libcard .libhead span{color:var(--muted);font-size:15px}
+.libcard pre{margin:0;border-radius:0;font-size:14px}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.path{padding:18px 20px;border:1px solid var(--line);border-top:5px solid var(--blue);border-radius:14px;background:var(--surface)}
+.path:nth-child(2){border-top-color:var(--mint)}.path:nth-child(3){border-top-color:var(--violet)}.path:nth-child(4){border-top-color:var(--coral)}.path:nth-child(5){border-top-color:var(--sun)}
+.path b{display:block;margin-bottom:4px;font:700 18px "Space Grotesk",sans-serif}
+.path span{color:var(--muted);font-size:15px}
+.story{margin:0 0 32px;padding:2px 0 2px 22px;border-left:4px solid var(--sun)}
+.story::before{content:"# uma história";display:block;margin-bottom:10px;color:var(--muted);font:500 13px "JetBrains Mono",monospace}
+.story p{margin:0;font:500 22px/1.5 "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.libs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;border-top:0}
+.libs li{display:block;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:10px;background:var(--surface)}
+.libs .ic{display:none}
+.libs b{margin-bottom:4px;font:500 15px "JetBrains Mono",monospace;color:var(--blue)}
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 18px;margin:26px 0 8px}
+.ficha{position:relative;padding:20px 20px 18px;border:1px solid var(--line);border-radius:6px;background:var(--surface);box-shadow:0 8px 16px rgba(16,20,38,.10);transform:rotate(-1.2deg)}
+.ficha:nth-child(even){transform:rotate(1deg)}
+.ficha:nth-child(3n){transform:rotate(-.4deg)}
+.ficha::before{content:"";position:absolute;top:-8px;left:50%;width:15px;height:15px;margin-left:-7px;border-radius:50%;background:var(--c);box-shadow:0 3px 4px rgba(16,20,38,.3),inset -2px -2px 0 rgba(0,0,0,.15)}
+.area{display:inline-flex;align-items:center;margin-bottom:10px;padding:3px 11px;border-radius:99px;background:var(--tint);color:var(--ink);font:700 12px "Space Grotesk",sans-serif}
+.area::before{content:"";width:8px;height:8px;margin-right:7px;border-radius:50%;background:var(--c)}
+.ficha b{display:block;padding-bottom:8px;border-bottom:2px solid var(--coral);font:500 22px/1.2 "JetBrains Mono",monospace;color:var(--ink)}
+.ficha p{margin:0;font-size:15.5px;line-height:28px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,color-mix(in srgb,var(--blue) 24%,transparent) 27px,color-mix(in srgb,var(--blue) 24%,transparent) 28px)}
+@media (prefers-reduced-motion:no-preference){.ficha{transition:transform .2s,box-shadow .2s}.ficha:hover{transform:rotate(0) translateY(-4px);box-shadow:0 14px 24px rgba(16,20,38,.16)}}
+.ficha b.val{font-size:28px}
+.ficha b.t{font:700 21px/1.25 "Space Grotesk",sans-serif}
+.ficha .area{white-space:nowrap}
+h3{width:fit-content;max-width:100%;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sun) 55%,transparent) 62%)}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:10px 30px;align-items:center;margin:8px 0 34px;padding:30px 32px;border:0;border-radius:22px;background-color:var(--code);background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.3px);background-size:18px 18px;color:var(--code-ink)}
+.hero::before{display:none}
+.hero .bignum{font:700 clamp(68px,14vw,128px)/.9 "Space Grotesk",sans-serif;letter-spacing:-.05em;color:var(--sun)}
+.hero .tagline{display:block;margin-bottom:10px;color:#9AA3C8;font:500 13px "JetBrains Mono",monospace}
+.hero p{margin:0;font:500 19px/1.6 Manrope,system-ui,sans-serif;letter-spacing:0;color:var(--code-ink)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px}
+.tri{padding-top:18px;border-top:4px solid var(--c)}
+.bubble{display:grid;place-items:center;width:64px;height:64px;margin-bottom:14px;border-radius:50%;background:color-mix(in srgb,var(--c) 22%,transparent);font-size:30px}
+.tri b{display:block;margin-bottom:4px;font:700 19px/1.25 "Space Grotesk",sans-serif}
+.tri p{margin:0;color:var(--muted);font-size:15.5px}
+.tl{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 18px}
+.tl li{position:relative;padding-top:38px}
+.tl li::before{content:"";position:absolute;top:6px;left:0;width:16px;height:16px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px var(--tint)}
+.tl li:last-child::before{background:var(--sun)}
+.tl li:not(:last-child)::after{content:"";position:absolute;top:13px;left:28px;right:-12px;border-top:2px dashed var(--line)}
+.yr{display:block;margin-bottom:4px;font:700 28px/1 "JetBrains Mono",monospace;color:var(--blue)}
+.tl b{display:block;margin-bottom:4px;font:700 17px/1.25 "Space Grotesk",sans-serif}
+.tl p{margin:0;color:var(--muted);font-size:15px}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:14px}
+.vs{padding:22px 24px;border:2px solid var(--c);border-radius:22px;background:color-mix(in srgb,var(--c) 9%,var(--surface))}
+.vs.pro{--c:var(--mint)}.vs.con{--c:var(--coral)}
+.vs header{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.vs .score{font:700 56px/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;color:var(--c)}
+.vs header b{font:700 22px "Space Grotesk",sans-serif}
+.vs ul{list-style:none;margin:0;padding:0}
+.vs li{display:flex;gap:12px;padding:13px 0;border-top:1px dashed color-mix(in srgb,var(--c) 50%,transparent);color:var(--muted);font-size:15.5px;line-height:1.5}
+.vs li b{display:block;color:var(--ink);font-size:16.5px}
+.mk{flex:none;display:grid;place-items:center;width:26px;height:26px;margin-top:1px;border-radius:50%;background:var(--c);color:var(--bg);font:700 14px/1 Manrope,system-ui,sans-serif}
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.bt{display:flex;flex-direction:column;min-height:200px;padding:24px;border-radius:22px;background:color-mix(in srgb,var(--c) 15%,var(--surface))}
+.bt .em{margin-bottom:14px;font-size:46px;line-height:1}
+.bt b{font:700 20px/1.2 "Space Grotesk",sans-serif}
+.bt p{margin:6px 0 16px;color:var(--muted);font-size:15.5px}
+.bt code{margin-top:auto;align-self:flex-start;padding:4px 12px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:99px;background:var(--surface);color:var(--ink)}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding:26px 22px}.trio,.versus,.bento{grid-template-columns:1fr}.tl{grid-template-columns:1fr}.tl li{padding:0 0 22px 34px}.tl li::before{top:3px}.tl li:not(:last-child)::after{top:22px;left:7px;right:auto;bottom:0;border-top:0;border-left:2px dashed var(--line)}}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:52px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:10px;background:var(--blue);color:var(--on-blue);font:700 16px "Space Grotesk",sans-serif;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+[hidden]{display:none!important}
+.top{display:none}
+@media (max-width:900px){.app{display:block}.side{display:none}.top{display:flex;justify-content:space-between;position:sticky;top:env(safe-area-inset-top,0px);z-index:9;padding:13px 20px;background:var(--surface);border-bottom:1px solid var(--line);font:700 14px "Space Grotesk",sans-serif}main{padding-top:36px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#capa .rows li{transition:none;transform:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><span id="count">Capa</span><span>NGC Angola</span></header>
+<div class="app">
+<aside class="side">
+<p class="brand">NGC Angola</p>
+<p class="sub">Python em uma semana</p>
+<div class="prog" aria-hidden="true"><i id="progfill"></i></div><p class="progtxt" id="proglabel"></p>
+<nav id="nav" aria-label="Módulos">
+<a href="#capa">Início</a>
+<a href="#m1">Fundamentos e história</a>
+<a href="#alg">Programação e algoritmo</a>
+<a href="#codigo">Primeiro código e bibliotecas</a>
+<a href="#m2">Variáveis e tipos de dados</a>
+<a href="#m3">Decisões e repetições</a>
+<a href="#m4">Funções</a>
+<a href="#m5">Mini projeto e próximos passos</a>
+</nav>
+</aside>
+<main>
+
+<section class="page" id="capa">
+<h1>Python em uma semana</h1>
+<p class="lead">O mini curso que vai abrir a sua visão sobre a importância do Python nos dias de hoje. Gratuito, da NGC Angola, para quem está a entrar agora na área: não precisa de saber nada.</p>
+
+<pre>print("Olá, Angola!")</pre>
+<h3>Os 7 vídeos, um por dia</h3>
+<ul class="rows">
+<li><a href="#m1"><span class="ic">▶</span><div><b>Fundamentos e história</b><span>História do Python, vantagens, desvantagens e áreas de aplicação</span></div></a></li>
+<li><a href="#alg"><span class="ic">▶</span><div><b>Conceitos de programação e algoritmo</b><span>Como planear uma solução antes de escrever código</span></div></a></li>
+<li><a href="#codigo"><span class="ic">▶</span><div><b>Primeiro código e bibliotecas</b><span>O primeiro programa e as bibliotecas, a maior força do Python</span></div></a></li>
+<li><a href="#m2"><span class="ic">▶</span><div><b>Variáveis e tipos de dados</b><span>Como guardar e classificar a informação num programa</span></div></a></li>
+<li><a href="#m3"><span class="ic">▶</span><div><b>Decisões e repetições</b><span>Como o programa toma decisões e repete tarefas</span></div></a></li>
+<li><a href="#m4"><span class="ic">▶</span><div><b>Funções</b><span>Como organizar e reutilizar código</span></div></a></li>
+<li><a href="#m5"><span class="ic">▶</span><div><b>Mini projeto e próximos passos</b><span>Uma calculadora de troco em Kwanzas e os próximos passos</span></div></a></li>
+</ul>
+<div class="pager"><span></span><a class="btn" href="#m1">Começar o vídeo 1</a></div>
+</section>
+
+<section class="page" id="m1" hidden>
+<h2>Fundamentos e história do Python</h2>
+<aside class="story hero"><div class="bignum">1989</div><div><span class="tagline"># uma história</span><p>Em dezembro de 1989, um programador holandês chamado Guido van Rossum procurava um projeto para se entreter. Começou a criar uma linguagem de programação nova e deu-lhe o nome de um grupo de humor britânico, os Monty Python. Mais de trinta anos depois, é uma das linguagens mais usadas do mundo.</p></div></aside>
+
+<p class="lead">Programar é escrever instruções claras para o computador, como uma receita de cozinha: ingredientes, passos e resultado. Python é uma das linguagens mais fáceis de ler para fazer isso.</p>
+
+<h3>Três ideias para quem está a começar</h3>
+<div class="trio">
+<div class="tri" style="--c:var(--blue)"><span class="bubble">💻</span><b>Computador</b><p>Faz exatamente o que lhe mandam, nem mais nem menos. Não adivinha.</p></div>
+<div class="tri" style="--c:var(--sun)"><span class="bubble">📜</span><b>Programa</b><p>Uma lista de instruções para o computador seguir.</p></div>
+<div class="tri" style="--c:var(--mint)"><span class="bubble">🗣</span><b>Linguagem de programação</b><p>O idioma em que as instruções são escritas. O Python é uma delas.</p></div>
+</div>
+
+<h3>A história do Python</h3>
+<ol class="tl">
+<li><span class="yr">1989</span><b>A ideia</b><p>Guido van Rossum começa a criar a linguagem por hobby. O nome vem do grupo Monty Python, não da cobra.</p></li>
+<li><span class="yr">1991</span><b>Primeira versão pública</b><p>Qualquer pessoa pode usar e melhorar o Python.</p></li>
+<li><span class="yr">2008</span><b>Python 3</b><p>A versão que se usa hoje.</p></li>
+<li><span class="yr">Hoje</span><b>Presente em todo o lado</b><p>Dados, automação, sites e inteligência artificial.</p></li>
+</ol>
+
+<h3>Vantagens e desvantagens</h3>
+<div class="versus">
+<div class="vs pro"><header><span class="score">+5</span><b>Vantagens</b></header><ul>
+<li><span class="mk">✓</span><div><b>Bibliotecas para tudo</b>Milhares de ferramentas prontas e gratuitas. É o maior ponto forte do Python.</div></li>
+<li><span class="mk">✓</span><div><b>Fácil de ler</b>Parece-se com frases simples em inglês.</div></li>
+<li><span class="mk">✓</span><div><b>Gratuito</b>Não exige licenças nem programas pagos.</div></li>
+<li><span class="mk">✓</span><div><b>Serve para muita coisa</b>Automação, dados, sites e inteligência artificial.</div></li>
+<li><span class="mk">✓</span><div><b>Comunidade enorme</b>Quase todas as dúvidas já têm resposta online.</div></li>
+</ul></div>
+<div class="vs con"><header><span class="score">−3</span><b>Desvantagens</b></header><ul>
+<li><span class="mk">✕</span><div><b>Mais lento que C ou Java</b>Para quem está a começar, quase nunca faz diferença.</div></li>
+<li><span class="mk">✕</span><div><b>Apps nativas e jogos pesados</b>Não é a melhor escolha para criar aplicações nativas de telemóvel nem jogos pesados.</div></li>
+<li><span class="mk">✕</span><div><b>Exige prática</b>Ver vídeos não chega. É necessário escrever código.</div></li>
+</ul></div>
+</div>
+
+<h3>Onde o Python é usado hoje</h3>
+<div class="bento">
+<div class="bt" style="--c:var(--blue)"><span class="em">📊</span><b>Análise de dados</b><p>Relatórios e gráficos a partir de folhas de cálculo.</p><code>pandas</code></div>
+<div class="bt" style="--c:var(--mint)"><span class="em">🤖</span><b>Automação</b><p>Enviar mensagens, organizar ficheiros e preencher Excel.</p><code>openpyxl</code></div>
+<div class="bt" style="--c:var(--violet)"><span class="em">🌐</span><b>Sites e aplicações</b><p>Está por trás de muitos serviços online.</p><code>Django</code></div>
+<div class="bt" style="--c:var(--coral)"><span class="em">🧠</span><b>Inteligência artificial e visão computacional</b><p>Reconhecer imagens, rostos e objetos.</p><code>PyTorch e OpenCV</code></div>
+</div>
+
+<aside class="real"><strong>Na vida real</strong><p>Bancos, comércio eletrónico e transportes por aplicação assentam em programas escritos em linguagens de programação. O Python é uma das mais utilizadas para esse fim: o Instagram, por exemplo, utiliza nos seus servidores o Django, uma ferramenta escrita em Python.</p></aside>
+<aside class="task"><strong>Missão do dia</strong><p>Escolha uma das áreas onde o Python é usado e escreva numa frase porque é que ela lhe interessa.</p></aside>
+</section>
+
+<section class="page" id="alg" hidden>
+<h2>Conceitos de programação e algoritmo</h2>
+<aside class="story"><p>Quando pede um táxi pela aplicação, em poucos segundos o sistema escolhe o motorista mais próximo. Não há magia: alguém escreveu, passo a passo, como essa escolha deve ser feita. A esse conjunto de passos chama-se algoritmo.</p></aside>
+<p class="lead">Antes de escrever código, é preciso pensar. Um algoritmo é uma sequência de passos claros que resolve um problema, e pode ser escrito em português simples.</p>
+<h3>Um algoritmo do dia a dia: o troco</h3>
+<pre>1. Perguntar o preço
+2. Perguntar quanto o cliente pagou
+3. Calcular: pago menos preço
+4. Se der negativo, avisar que falta dinheiro
+5. Se não, mostrar o troco</pre>
+<p>Este é o algoritmo que vai transformar em programa no último vídeo.</p>
+<h3>Os conceitos-chave</h3>
+<ul class="rows">
+<li><span class="ic">📥</span><div><b>Entrada</b>Os dados que entram: o preço e o valor pago.</div></li>
+<li><span class="ic">🧮</span><div><b>Processamento</b>O que se faz com eles: a conta.</div></li>
+<li><span class="ic">📤</span><div><b>Saída</b>O resultado que se mostra: o troco.</div></li>
+<li><span class="ic">🔀</span><div><b>Decisão e repetição</b>Escolher entre caminhos (passo 4) e repetir passos várias vezes.</div></li>
+</ul>
+<h3>Algoritmo, programa e linguagem</h3>
+<p>O algoritmo é o plano. O programa é esse plano traduzido para uma linguagem que o computador entende, como o Python.</p>
+<aside class="real"><strong>Na vida real</strong><p>O algoritmo está presente na rotina diária. Uma receita culinária, o percurso calculado por um sistema de navegação e o cálculo do troco numa compra são conjuntos de passos ordenados que conduzem a um resultado.</p></aside>
+<aside class="task"><strong>Missão do dia</strong><p>Escreva em passos, em português, o algoritmo para preparar o seu pequeno-almoço. Depois indique a entrada, o processamento e a saída.</p></aside>
+</section>
+
+<section class="page" id="codigo" hidden>
+<h2>Primeiro código e bibliotecas</h2>
+<aside class="story"><p>Em 2019, o mundo viu pela primeira vez a fotografia de um buraco negro. Antes de a imagem existir, eram montanhas de números vindos de telescópios espalhados pelo planeta, e alguém teve de os transformar em imagem. Bibliotecas Python como NumPy e Matplotlib fizeram parte dessa análise.</p></aside>
+<p class="lead">Chegou a hora de escrever código. Primeiro, o seu primeiro programa. Depois, o superpoder do Python: as bibliotecas.</p>
+<h3>O seu primeiro código</h3>
+<p>Sem instalar nada: abra o Google Colab no navegador, crie um caderno novo e execute:</p>
+<pre>print("Olá, Angola!")</pre>
+<pre class="out">Olá, Angola!</pre>
+<h3>A maior força do Python: as bibliotecas</h3>
+<p>Uma biblioteca é uma caixa de ferramentas já pronta. Em vez de construir tudo do zero, traz-a para o seu programa com uma linha e usa o que outras pessoas já criaram, testaram e partilharam. É por isso que o Python chegou a tantas áreas. Esta já vem com o Python:</p>
+<pre>import math
+print(math.sqrt(144))</pre>
+<pre class="out">12.0</pre>
+<div class="fichas">
+<div class="ficha" style="--c:var(--blue)"><span class="area">Dados</span><b>pandas</b><p>Organiza e analisa tabelas de dados de grande dimensão.</p></div>
+<div class="ficha" style="--c:var(--mint)"><span class="area">Cálculo</span><b>NumPy</b><p>Realiza cálculos numéricos sobre grandes volumes de dados.</p></div>
+<div class="ficha" style="--c:var(--violet)"><span class="area">Gráficos</span><b>Matplotlib</b><p>Produz gráficos a partir de dados.</p></div>
+<div class="ficha" style="--c:var(--coral)"><span class="area">Web</span><b>Django</b><p>Permite construir sites e aplicações web. É utilizado, por exemplo, pelo Instagram.</p></div>
+<div class="ficha" style="--c:var(--sun)"><span class="area">Visão</span><b>OpenCV</b><p>Permite ao computador processar imagens e vídeo.</p></div>
+<div class="ficha" style="--c:var(--blue)"><span class="area">Inteligência artificial</span><b>PyTorch</b><p>Permite treinar modelos de inteligência artificial.</p></div>
+</div>
+<aside class="real"><strong>Na vida real</strong><p>Um analista que precise de resumir as vendas de um ano pode, com a biblioteca pandas, ler a folha de cálculo e obter os totais por mês em poucas linhas, tarefa que manualmente demoraria horas.</p></aside>
+<aside class="task"><strong>Missão do dia</strong><p>Troque o texto pelo seu nome e execute outra vez.</p></aside>
+</section>
+
+<section class="page" id="m2" hidden>
+<h2>Variáveis e tipos de dados</h2>
+<aside class="story"><p>Já reparou que a Netflix parece adivinhar o que quer ver a seguir? Por trás está a análise do que milhões de pessoas veem. Esse tipo de trabalho com dados é exatamente o que se faz em Python, em ponto pequeno, com uma biblioteca chamada pandas, feita para lidar com tabelas gigantes.</p></aside>
+<p class="lead">Uma variável é uma caixa com etiqueta: o nome diz o que está lá dentro, e o conteúdo pode mudar.</p>
+<pre>nome = "Maria"
+idade = 25
+preco = 1500.50
+tem_conta = True
+
+print(nome, idade)</pre>
+<pre class="out">Maria 25</pre>
+<h3>Os quatro tipos que vai usar mais</h3>
+<div class="fichas">
+<div class="ficha" style="--c:var(--blue)"><span class="area">Texto</span><b class="val">"Maria"</b><p>str: letras e palavras, escritas entre aspas.</p></div>
+<div class="ficha" style="--c:var(--mint)"><span class="area">Número inteiro</span><b class="val">25</b><p>int: números sem casas decimais.</p></div>
+<div class="ficha" style="--c:var(--violet)"><span class="area">Número decimal</span><b class="val">1500.50</b><p>float: números com casas decimais, escritos com ponto.</p></div>
+<div class="ficha" style="--c:var(--coral)"><span class="area">Verdadeiro ou falso</span><b class="val">True</b><p>bool: admite apenas dois valores, True ou False.</p></div>
+</div>
+<h3>Biblioteca em destaque: pandas</h3>
+<div class="libcard"><div class="libhead"><b>pandas</b><span>Lê tabelas de grande dimensão, filtra, soma e organiza os dados em poucas linhas.</span></div><pre>import pandas as pd
+
+vendas = pd.read_csv("vendas.csv")
+print(vendas.head())</pre></div>
+<aside class="real"><strong>Na vida real</strong><p>Um sistema de faturação regista o nome do cliente (texto), a quantidade adquirida (número inteiro), o preço em Kwanzas (número decimal) e o estado do pagamento (verdadeiro ou falso). Cada um destes dados é guardado numa variável.</p></aside>
+<aside class="task"><strong>Missão do dia</strong><p>Guarde o seu nome e a sua idade em duas variáveis e mostre-os no ecrã com <code>print</code>.</p></aside>
+</section>
+
+<section class="page" id="m3" hidden>
+<h2>Decisões e repetições</h2>
+<aside class="story"><p>Imagine ter de renomear mil fotografias à mão, uma a uma. Com Python, bastam poucas linhas e o computador faz tudo em segundos. E quem vive de folhas de Excel pode deixar uma biblioteca chamada openpyxl preencher os ficheiros enquanto toma um café.</p></aside>
+<p class="lead">Com <code>if</code> o programa escolhe um caminho. Com <code>for</code> repete uma tarefa sem a escrever várias vezes.</p>
+<h3>Decidir com if e else</h3>
+<pre>idade = 17
+
+if idade &gt;= 18:
+    print("Pode votar")
+else:
+    print("Ainda não pode votar")</pre>
+<pre class="out">Ainda não pode votar</pre>
+<h3>Repetir com for</h3>
+<pre>for numero in range(1, 6):
+    print(numero, "x 2 =", numero * 2)</pre>
+<pre class="out">1 x 2 = 2
+2 x 2 = 4
+3 x 2 = 6
+4 x 2 = 8
+5 x 2 = 10</pre>
+<p>A indentação (os espaços no início da linha) mostra ao Python o que pertence ao <code>if</code> ou ao <code>for</code>.</p>
+<h3>Biblioteca em destaque: openpyxl</h3>
+<div class="libcard"><div class="libhead"><b>openpyxl</b><span>Abre, lê e preenche folhas de Excel de forma automática.</span></div><pre>from openpyxl import load_workbook
+
+livro = load_workbook("notas.xlsx")
+folha = livro.active</pre></div>
+<aside class="real"><strong>Na vida real</strong><p>Um estabelecimento comercial pode aplicar automaticamente 10% de desconto às compras superiores a 20 000 Kz e enviar a mesma notificação a 100 clientes através de uma repetição, sem escrever o envio 100 vezes.</p></aside>
+<aside class="task"><strong>Missão do dia</strong><p>Mude o programa para mostrar a tabuada do 3, de 1 a 10.</p></aside>
+</section>
+
+<section class="page" id="m4" hidden>
+<h2>Funções</h2>
+<aside class="story"><p>Imagine uma loja que faz a mesma conta de IVA mil vezes por dia. Ninguém a escreve de novo de cada vez: cria-se uma função e chama-se sempre que é preciso.</p></aside>
+<p class="lead">Uma função é uma máquina: entram ingredientes, sai um resultado. Escreve-a uma vez e usa-a sempre que precisar.</p>
+<pre>def preco_com_iva(preco):
+    return preco * 1.14
+
+print(preco_com_iva(1000))
+print(preco_com_iva(5000))</pre>
+<pre class="out">1140.0
+5700.0</pre>
+<ul class="rows">
+<li><span class="ic">def</span><div><b>Cria a função</b>Dá-lhe um nome e define o que ela recebe.</div></li>
+<li><span class="ic">( )</span><div><b>Parâmetros</b>Os ingredientes que entram na máquina.</div></li>
+<li><span class="ic">↩</span><div><b>return</b>O resultado que sai da máquina.</div></li>
+</ul>
+<h3>Funções que já vêm no Python</h3>
+<ul class="rows"><li><span class="ic">🖨</span><div><b>print()</b>Mostra um resultado no ecrã.</div></li><li><span class="ic">📏</span><div><b>len()</b>Conta letras ou itens de uma lista.</div></li><li><span class="ic">⌨</span><div><b>input()</b>Pede um valor a quem usa o programa.</div></li></ul>
+<aside class="real"><strong>Na vida real</strong><p>Num sistema de faturação, a função que calcula o IVA de 14% é escrita uma única vez e aplicada a todos os produtos, o que reduz erros e facilita a manutenção.</p></aside>
+<aside class="task"><strong>Missão do dia</strong><p>Crie uma função <code>dobro</code> que recebe um número e devolve o dobro dele.</p></aside>
+</section>
+
+<section class="page" id="m5" hidden>
+<h2>Mini projeto e próximos passos</h2>
+<aside class="story"><p>Um carro que trava sozinho ao ver uma pessoa na estrada precisa de “ver”. Muitos sistemas assim são treinados com Python, com bibliotecas como OpenCV e PyTorch. É a mesma área onde se ensina um computador a reconhecer rostos, objetos e matrículas.</p></aside>
+<p class="lead">Vamos juntar tudo num programa real: uma calculadora de troco em Kwanzas.</p>
+<pre>def calcular_troco(preco, pago):
+    return pago - preco
+
+preco = float(input("Preço em Kz: "))
+pago = float(input("Valor pago em Kz: "))
+troco = calcular_troco(preco, pago)
+
+if troco &lt; 0:
+    print("Falta dinheiro:", -troco, "Kz")
+else:
+    print("Troco:", troco, "Kz")</pre>
+<pre class="out">Preço em Kz: 3500
+Valor pago em Kz: 5000
+Troco: 1500.0 Kz</pre>
+<p>Aqui usou variáveis, uma decisão, uma função e dados escritos pelo utilizador.</p>
+<h3>Bibliotecas em destaque: OpenCV e PyTorch</h3>
+<div class="libgrid">
+<div class="libcard"><div class="libhead"><b>OpenCV</b><span>Lê imagens e vídeo e ajuda a detetar rostos, objetos e matrículas.</span></div><pre>import cv2
+
+imagem = cv2.imread("foto.jpg")</pre></div>
+<div class="libcard"><div class="libhead"><b>PyTorch</b><span>Treina modelos de inteligência artificial que aprendem com exemplos.</span></div><pre>import torch
+
+x = torch.tensor([1.0, 2.0, 3.0])</pre></div>
+</div>
+<h3>O que vem a seguir</h3>
+<p>Em sete dias viu o Python na ciência, nos dados, na automação e na inteligência artificial, e as bibliotecas que o tornam tão forte. Agora escolha por onde continuar:</p>
+<div class="fichas">
+<div class="ficha" style="--c:var(--blue)"><span class="area">Trilha</span><b class="t">Automação</b><p>Deixar o computador executar tarefas repetitivas, como organizar ficheiros e preencher folhas de cálculo.</p></div>
+<div class="ficha" style="--c:var(--mint)"><span class="area">Trilha</span><b class="t">Web</b><p>Criar sites e aplicações com ferramentas como o Django.</p></div>
+<div class="ficha" style="--c:var(--violet)"><span class="area">Trilha</span><b class="t">Dados</b><p>Analisar números e produzir gráficos com pandas e Matplotlib.</p></div>
+<div class="ficha" style="--c:var(--coral)"><span class="area">Trilha</span><b class="t">Inteligência artificial</b><p>Treinar modelos que aprendem a partir de exemplos, com PyTorch.</p></div>
+<div class="ficha" style="--c:var(--sun)"><span class="area">Trilha</span><b class="t">Visão computacional</b><p>Permitir que o computador interprete imagens e vídeo, com OpenCV.</p></div>
+</div>
+<aside class="task"><strong>Missão final</strong><p>Acrescente ao programa uma pergunta pelo nome do cliente e mostre “Obrigado, nome!” no fim. Partilhe o resultado com a comunidade da NGC Angola.</p></aside>
+</section>
+
+<nav class="pager" id="pager" hidden aria-label="Navegação entre módulos">
+<a class="btn ghost" id="prev" href="#capa">Anterior</a>
+<a class="btn" id="next" href="#m2">Seguinte</a>
+</nav>
+
+</main>
+</div>
+<script>
+(function(){
+var pages=[].slice.call(document.querySelectorAll('.page')),
+ids=pages.map(function(p){return p.id}),
+links=[].slice.call(document.querySelectorAll('#nav a')),
+pager=document.getElementById('pager'),prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count');
+pages.forEach(function(p,k){if(k>0){var t=document.createElement('div');t.className='daytag';t.textContent='Dia '+k;p.insertBefore(t,p.firstChild)}});
+function go(){
+var i=ids.indexOf(location.hash.slice(1));if(i<0)i=0;
+pages.forEach(function(p,k){p.hidden=k!==i});
+links.forEach(function(a,k){if(k===i)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+pager.hidden=i===0;
+prev.href='#'+ids[Math.max(i-1,0)];
+if(i===ids.length-1){next.href='#capa';next.textContent='Voltar ao início'}else{next.href='#'+ids[i+1];next.textContent='Seguinte'}
+count.textContent=i===0?'Capa':'Dia '+i+' de '+(ids.length-1);
+document.getElementById('progfill').style.width=(i/(ids.length-1)*100)+'%';
+document.getElementById('proglabel').textContent=i===0?'Pronto para começar':'Dia '+i+' de '+(ids.length-1);
+pages[i].after(pager);
+window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',go);go();
+})();
+</script>
+</body>
+</html>
+
+</body></html>
